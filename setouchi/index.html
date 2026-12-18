@@ -1,0 +1,204 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<title>PORTFOLIO|ポートフォリオ</title>
+<link href="../css/reset.css" rel="stylesheet">
+<link href="../css/style.css" rel="stylesheet">
+<!-- フォンと -->
+ 
+<!-- Adobe Fonts -->
+<script>
+  (function(d) {
+    var config = {
+      kitId: 'lce1ehi',
+      scriptTimeout: 3000,
+      async: true
+    },
+    h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+  })(document);
+</script>
+ 
+
+<!--jQuery本体-->
+<script src="../js/jquery-1.11.2.min.js"></script>
+
+
+<!--ready関数-->
+<script>
+$(function(){
+
+  /* ===== スキルバー ===== */
+  var started = false;
+
+  function skillSet() {
+    $('.bar-info').each(function() {
+      var total = $(this).data("total");
+      $(this).css("width", total + "%");
+    });
+
+    $('.percent').each(function() {
+      var $this = $(this);
+      $({ Counter: 10 }).animate({
+        Counter: $this.text()
+      }, {
+        duration: 3000,
+        easing: 'swing',
+        step: function() {
+          $this.text(Math.ceil(this.Counter) + "%");
+        }
+      });
+    });
+  }
+
+  function checkScroll() {
+    if (started) return;
+    if (!$('.skills').length) return;   // .skills がないページでは、何もしない
+    var sectionTop = $('.skills').offset().top;
+    var scrollBottom = $(window).scrollTop() + $(window).height();
+    if (scrollBottom > sectionTop + 100) {
+      started = true;
+      skillSet();
+    }
+  }
+
+  $(window).on('scroll', checkScroll);
+  checkScroll();
+
+  /* ===== マーカー & フェードイン ===== */
+  var targets = document.querySelectorAll('.marker, .fadeIn_up');
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('on', 'is-show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -15% 0px' });
+
+  targets.forEach(function (el) { observer.observe(el); });
+
+  /* ===== モーダル ===== */
+  var $lastTrigger = null;
+
+  $('.modal-open').on('click', function () {
+    var id = $(this).data('modal');
+    $lastTrigger = $(this);
+    $('#' + id).addClass('is-open');
+    $('body').addClass('is-modal-open');
+    $('#' + id).find('.modal-close').focus();
+  });
+
+  function closeModal() {
+    $('.modal').removeClass('is-open');
+    $('body').removeClass('is-modal-open');
+    if ($lastTrigger) { $lastTrigger.focus(); }
+  }
+
+  $('.modal-close').on('click', closeModal);
+
+  $('.modal').on('click', function (e) {
+    if (e.target === this) { closeModal(); }
+  });
+
+  $(document).on('keydown', function (e) {
+    if (e.key === 'Escape' || e.keyCode === 27) { closeModal(); }
+  });
+});
+
+</script>
+
+
+</head>
+
+<body>
+
+<header class="normal-head">
+  <h2><a href="../index.html">PORTFOLIO</a></h2>
+  <nav>
+    <ul class="normal-head-ul">
+      <li><a href="../index.html#about">ABOUT</a></li>
+      <li><a href="../index.html#works">WORKS</li></a>
+      <li><a href="../index.html#contact">CONTACT</li></a>
+    </ul>
+  </nav>
+  <svg class="nami6"  viewBox="0 0 1319 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M25.0014 49C67.3014 17 109.601 17 151.901 49C194.201 81 236.501 81 278.801 49C321.101 17 363.401 17 405.701 49C448.001 81 490.301 81 532.601 49C574.901 17 617.201 17 659.501 49C701.801 81 744.101 81 786.401 49C828.701 17 871.001 17 913.301 49C955.601 81 997.901 81 1040.2 49C1082.5 17 1124.8 17 1167.1 49C1209.4 81 1251.7 81 1294 49" stroke-width="50" stroke-linecap="round" stroke="#4C75F2"/>
+      </svg>
+</header>
+
+
+<main>
+  <section class="ring">
+      <a href="https://u-u-5021.github.io/setouti-tropical-garden/" target="_blank" rel="noopener noreferrer" class="ringsite">
+        <img src="../img/Rectangle 16.png"  alt="webサイトのサムネイル指輪サイト">
+      </a>
+    
+    <div class="moku">
+      <div class="CONVERSION2 marker">CONVERSION</div>
+      <h3>瀬戸内海に面した観光型植物園のWebサイト。施設情報や展示エリア、イベント情報などを掲載し、来園前に施設の魅力や利用方法を把握できるサイトを企画。</h3>
+    </div>
+    <div class="seisakus">
+      
+        <div class="seisaku">企画　15h</div>
+        <div  class="seisaku">デザイン　40h</div>
+        <div  class="seisaku">コーディング　20h</div>
+        <div  class="seisaku">全8ページ</div>
+    
+    </div>
+    <div class="scroll">
+      <span>Scroll</span>
+    </div>
+  </section>
+  <section class="process2">
+     <h1 class="marker">PROCESS</h1>
+    <div class="pro-content">
+        <div class="process-title marker"><h2>ASSIGNMENT</h2></div>
+        <ul>
+          <li>植物園の魅力を伝えるだけでなく、親子で楽しめる体験型施設であることを分かりやすく伝え、実際の来園につなげる必要がある。</li>
+              
+        </ul>
+    </div>
+    <div class="pro-content">
+          <div  class="process-title marker"><h2>TARGET</h2></div>
+          <h3>ターゲット：30〜40代の母親</h3>
+            <p>子どもと一緒に楽しめる休日のお出かけ先を探しているファミリー層。</p>
+    </div>
+    <div  class="pro-content">
+      <div  class="process-title marker"><h2>RESEARCH</h2></div>
+      <ul>
+          <li>子どもが楽しめる体験や発見があることが重要</li>
+          <li>植物の珍しさや美しさは大人にとっても魅力になる</li>    
+          <li>来園前に料金・営業時間・アクセスを確認する必要がある</li>  
+          <li>スマートフォンから必要な情報を簡単に探せることが大切</li>
+      </ul>
+    </div>
+     <div  class="pro-content">
+       <div  class="process-title marker"><h2>CONCEPT</h2></div>
+      <div class="marker copy2"><h3>「熱帯の自然を、親子で楽しむ探検空間」</h3></div>
+      <p>植物を鑑賞するだけでなく、探検や発見を楽しめる施設として魅力を伝える。子どもの好奇心を刺激しながら、大人も植物の美しさを楽しめる体験型植物園を目指す。</p>
+     </div>
+      <svg class="nami7"  viewBox="0 0 1319 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M25.0014 49C67.3014 17 109.601 17 151.901 49C194.201 81 236.501 81 278.801 49C321.101 17 363.401 17 405.701 49C448.001 81 490.301 81 532.601 49C574.901 17 617.201 17 659.501 49C701.801 81 744.101 81 786.401 49C828.701 17 871.001 17 913.301 49C955.601 81 997.901 81 1040.2 49C1082.5 17 1124.8 17 1167.1 49C1209.4 81 1251.7 81 1294 49" stroke-width="50" stroke-linecap="round" stroke="#4C75F2"/>
+      </svg>
+  </section>
+ 
+</main>
+ 
+
+<footer>
+  <h2>PORTFOLIO</h2>
+  <h2>THANK YOU FOR VISITING.</h2>
+  <p>Thank you for taking the time to view my portfolio.</p>
+<nav>
+  <a href="#about">ABOUT</a>
+  <a href="#works">WORKS</a>
+  <a href="#contact">CONTACT</a>
+</nav>
+<p>© 2026 Miu Asaumi</p>
+</footer>
+</body>
+
+</html>

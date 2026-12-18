@@ -1,0 +1,437 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<title>PORTFOLIO|ポートフォリオ</title>
+<link href="css/reset.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<!-- フォンと -->
+ 
+<!-- Adobe Fonts -->
+<script>
+  (function(d) {
+    var config = {
+      kitId: 'lce1ehi',
+      scriptTimeout: 3000,
+      async: true
+    },
+    h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+  })(document);
+</script>
+ 
+
+<!--jQuery本体-->
+<script src="js/jquery-1.11.2.min.js"></script>
+
+<!--ready関数-->
+<script>
+$(function(){
+  
+ 
+  /* ===== スキルバー ===== */
+  var started = false;
+
+  function skillSet() {
+    $('.bar-info').each(function() {
+      var total = $(this).data("total");
+      $(this).css("width", total + "%");
+    });
+
+    $('.percent').each(function() {
+      var $this = $(this);
+      $({ Counter: 10 }).animate({
+        Counter: $this.text()
+      }, {
+        duration: 3000,
+        easing: 'swing',
+        step: function() {
+          $this.text(Math.ceil(this.Counter) + "%");
+        }
+      });
+    });
+  }
+
+  function checkScroll() {
+    if (started) return;
+    var sectionTop = $('.skills').offset().top;
+    var scrollBottom = $(window).scrollTop() + $(window).height();
+    if (scrollBottom > sectionTop + 100) {
+      started = true;
+      skillSet();
+    }
+  }
+
+  $(window).on('scroll', checkScroll);
+  checkScroll();
+
+  /* ===== マーカー & フェードイン ===== */
+  var targets = document.querySelectorAll('.marker, .fadeIn_up');
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('on', 'is-show');  // マーカー用とフェード用、両方つける
+        observer.unobserve(entry.target);             // 1回動いたら監視をやめる
+      }
+    });
+  }, { rootMargin: '0px 0px -15% 0px' });             // 画面の下から15%入ったら動く
+
+  targets.forEach(function (el) { observer.observe(el); });
+
+  /* ===== モーダル ===== */
+  var $lastTrigger = null;   // 開いたボタンを覚えておく
+
+  $('.modal-open').on('click', function () {
+    var id = $(this).data('modal');
+    $lastTrigger = $(this);
+    $('#' + id).addClass('is-open');
+    $('body').addClass('is-modal-open');
+    $('#' + id).find('.modal-close').focus();
+  });
+
+  function closeModal() {
+    $('.modal').removeClass('is-open');
+    $('body').removeClass('is-modal-open');
+    if ($lastTrigger) { $lastTrigger.focus(); }   // 閉じたら元のボタンに戻る
+  }
+
+  // ×ボタンで閉じる
+  $('.modal-close').on('click', closeModal);
+
+  // 暗い部分をクリックしたら閉じる
+  $('.modal').on('click', function (e) {
+    if (e.target === this) { closeModal(); }
+  });
+
+  // Escキーで閉じる
+  $(document).on('keydown', function (e) {
+    if (e.key === 'Escape' || e.keyCode === 27) { closeModal(); }
+  });
+});
+</script>
+
+
+</head>
+
+<body>
+
+
+
+  <header class="mv">
+      <h1 class="PORTFOLIO">PORTFOLIO</h1>
+      <nav>
+  <ul class="nav-list">
+    <li class="about">
+      <a href="#about" class="text">
+         ABOUT
+      </a>
+    </li>
+    <li class="works">
+      <a href="#works" class="text2">
+          WORKS
+      </a>
+    </li>
+    <li class="contact">
+      <a href="#contact" class="text3">
+          CONTACT
+      </a>
+    </li>
+  </ul>
+</nav>
+      <svg class="nami1"  viewBox="0 0 1319 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M25.0014 49C67.3014 17 109.601 17 151.901 49C194.201 81 236.501 81 278.801 49C321.101 17 363.401 17 405.701 49C448.001 81 490.301 81 532.601 49C574.901 17 617.201 17 659.501 49C701.801 81 744.101 81 786.401 49C828.701 17 871.001 17 913.301 49C955.601 81 997.901 81 1040.2 49C1082.5 17 1124.8 17 1167.1 49C1209.4 81 1251.7 81 1294 49" stroke-width="50" stroke-linecap="round" stroke="#4C75F2"/>
+      </svg>
+</header>
+  
+ 
+<section class="policy ">
+    <h2 class="policy-h2 marker " >POLICY</h2>
+    <h3 class="policy-h3 fadeIn_up">「なんか好き」を、ちゃんとつくる。</h3>
+     <svg class="nami2"  viewBox="0 0 1319 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M25.0014 49C67.3014 17 109.601 17 151.901 49C194.201 81 236.501 81 278.801 49C321.101 17 363.401 17 405.701 49C448.001 81 490.301 81 532.601 49C574.901 17 617.201 17 659.501 49C701.801 81 744.101 81 786.401 49C828.701 17 871.001 17 913.301 49C955.601 81 997.901 81 1040.2 49C1082.5 17 1124.8 17 1167.1 49C1209.4 81 1251.7 81 1294 49" stroke-width="50" stroke-linecap="round" stroke="#4C75F2"/>
+      </svg>
+</section>
+
+<section class="profile" id="about">
+  <h2 class="pro-title marker">ABOUT</h2>
+  <div class="pro-img">
+    <div class="profile-texts fadeIn_up">
+      <h3>PROFILE</h3>
+      <h4>NAME</h4>
+      <p>ASAUMI MIU</p>
+      <h4>DATE OF BIRTH</h4>
+      <p>2001.12.05</p>
+      <h4>EDUCATION</h4>
+      <p>多摩美術大学工芸学科卒業</p>
+    </div>
+    <div class="myimg fadeIn_up"><img src="img/Rectangle 1.png" alt="ピンクの花柄の服を着て右を見て笑っている女性の写真"></div>
+    <div class="INTERESTS fadeIn_up">
+      <h3>INTERESTS</h3>
+      <div class="INTEREST ">
+        <img src="img/Rectangle 32.svg" alt="ハンドメイドのイメージ" width="81" height="81">
+        <p>HANDMADE</p>
+      </div>
+      <div class="INTEREST">
+        <img src="img/Rectangle 33.svg" alt="クッキングのイメージ" width="81" height="81">
+        <p>COOKING</p>
+      </div>
+      <div class="INTEREST">
+        <img src="img/Rectangle 34.svg" alt="オカルトのイメージ" width="81" height="81">
+        <p>OCCULT</p>
+      </div>
+    </div>
+    
+  </div>
+  
+  
+</section>
+<section class="skills">
+  <h2 class="skills-h2 marker">SKILLS</h2>
+
+  <div class="skills-wrapper">
+    <div class="bar">
+      <div class="bar-info html" data-total="95">
+        HTML
+        <span class="percent">95</span>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="bar-info css" data-total="85">
+        CSS
+        <span class="percent">85</span>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="bar-info js" data-total="50">
+        JavaScript
+        <span class="percent">50</span>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="bar-info jq" data-total="70">
+        jQuery
+        <span class="percent">70</span>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="bar-info ps" data-total="85">
+        Photoshop
+        <span class="percent">85</span>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="bar-info ill" data-total="100">
+        Illustrator
+        <span class="percent">100</span>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="bar-info fi" data-total="85">
+        Figma
+        <span class="percent">85</span>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="bar-info vs" data-total="80">
+        VScode
+        <span class="percent">80</span>
+      </div>
+    </div>
+  </div>
+  <svg class="nami3"  viewBox="0 0 1319 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M25.0014 49C67.3014 17 109.601 17 151.901 49C194.201 81 236.501 81 278.801 49C321.101 17 363.401 17 405.701 49C448.001 81 490.301 81 532.601 49C574.901 17 617.201 17 659.501 49C701.801 81 744.101 81 786.401 49C828.701 17 871.001 17 913.301 49C955.601 81 997.901 81 1040.2 49C1082.5 17 1124.8 17 1167.1 49C1209.4 81 1251.7 81 1294 49" stroke-width="50" stroke-linecap="round" stroke="#4C75F2"/>
+      </svg>
+</section>
+
+<section class="work" id="works">
+  <h2 class="marker">WORKS</h2>
+
+  <div class="WEBh3"><h3>WEB</h3></div>
+  <div class="web-works">
+      <div class="item_box -text-from-bottom">
+        <a class="item_link" href="eerie/index.html">
+          <div class="item_content">
+            <div class="item_image">
+            <img class="fadeIn_up" src="img/Rectangle 11.png" alt="webサイトのサムネイルホラーARGサイト">
+            </div>
+            <div class="item_mask">
+              <div class="item_mask-text">
+                <p class="item_mask-text">インターネットに潜む奇妙な映像や都市伝説、説明のつかない現象を紹介するWEBサイト。<br>
+                      海外のインターネットホラーやデジタルカルチャーを通して、ネットの片隅に隠された謎を探るARG。</p>
+                      <div class="item-mask-btn">view more</div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+      
+
+          <div class="item_box -text-from-bottom">
+        <a class="item_link" href="ring/index.html">
+          <div class="item_content">
+            <div class="item_image">
+            <img class="fadeIn_up" src="img/Rectangle 5.png" alt="webサイトのサムネイル指輪サイト" width="922" height="380" >
+            </div>
+            <div class="item_mask">
+              <div class="item_mask-text">
+                <p  class="item_mask-text">30代女性をターゲットにパラジウムの地金リングを販売する<br>ジュエリーブランドのWEBサイト</p>
+                <div class="item-mask-btn">view more</div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="item_box -text-from-bottom">
+        <a class="item_link" href="setouchi/index.html">
+          <div class="item_content">
+            <div class="item_image">
+            <img class="fadeIn_up" src="img/Rectangle 10.png" alt="webサイトのサムネイル植物園サイト">
+            </div>
+            <div class="item_mask">
+              <div class="item_mask-text">
+                <p  class="item_mask-text">瀬戸内海を望む観光施設「せとうち熱帯植物園」の魅力や施設情報を紹介し、<br>家族連れの来園を促すWebサイト</p>
+                <div class="item-mask-btn">view more</div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+
+
+
+  <div class="GRAh3"><h3>GRAPHIC</h3></div>
+
+  <div class="gra-works">
+  <button type="button" class="modal-open fadeIn_up" data-modal="modal-poster">
+    <img src="img/Rectangle 12.png" alt="秋旅行のポスターサムネイル">
+  </button>
+  <button type="button" class="modal-open fadeIn_up" data-modal="modal-wine">
+    <img src="img/Rectangle 13.png" alt="ワインのラベルのサムネイル">
+  </button>
+</div>
+
+  <svg class="nami4"  viewBox="0 0 1319 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M25.0014 49C67.3014 17 109.601 17 151.901 49C194.201 81 236.501 81 278.801 49C321.101 17 363.401 17 405.701 49C448.001 81 490.301 81 532.601 49C574.901 17 617.201 17 659.501 49C701.801 81 744.101 81 786.401 49C828.701 17 871.001 17 913.301 49C955.601 81 997.901 81 1040.2 49C1082.5 17 1124.8 17 1167.1 49C1209.4 81 1251.7 81 1294 49" stroke-width="50" stroke-linecap="round" stroke="#4C75F2"/>
+      </svg>  
+</section>
+
+<section class="contacts" id="contact">
+    <h2 class="marker">CONTACT</h2>
+    <div class="contact-form">
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdx2NSfBXouNZ-Rn6qcewL0TS_2vnSnMWSRKVmLtxKQiznrsQ/viewform?embedded=true" width="640" height="1234" frameborder="0" marginheight="0" marginwidth="0">読み込んでいます…</iframe>
+    </div>
+    <svg class="nami5"  viewBox="0 0 1319 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M25.0014 49C67.3014 17 109.601 17 151.901 49C194.201 81 236.501 81 278.801 49C321.101 17 363.401 17 405.701 49C448.001 81 490.301 81 532.601 49C574.901 17 617.201 17 659.501 49C701.801 81 744.101 81 786.401 49C828.701 17 871.001 17 913.301 49C955.601 81 997.901 81 1040.2 49C1082.5 17 1124.8 17 1167.1 49C1209.4 81 1251.7 81 1294 49" stroke-width="50" stroke-linecap="round" stroke="#4C75F2"/>
+      </svg>  
+</section>
+    
+
+<footer>
+  <h2>PORTFOLIO</h2>
+  <h3>THANK YOU FOR VISITING.</h3>
+  <p>Thank you for taking the time to view my portfolio.</p>
+<nav>
+  <a href="#about">ABOUT</a>
+  <a href="#works">WORKS</a>
+  <a href="#contact">CONTACT</a>
+</nav>
+<p>© 2026 Miu Asaumi</p>
+</footer>
+
+
+<!-- ポスターのモーダル -->
+<div class="modal" id="modal-poster" role="dialog" aria-modal="true" aria-labelledby="modal-poster-title">
+  <div class="modal-content">
+    <button type="button" class="modal-close" aria-label="閉じる">×</button>
+
+    
+
+    <!-- 画像(キャプションつき) -->
+    <figure class="modal-figure">
+      <img src="img/akiryokou.webp" alt="秋旅行のポスター 全体" width="2552" height="3579" >
+      <figcaption>
+        01.ポスター<br>
+        「上質な秋の旅」をテーマに、紅葉に彩られた湖の写真を大きく配置し、
+        季節感と旅への期待感を演出。
+        50代夫婦をターゲットに、落ち着いた色彩と読みやすい文字組みを意識し、
+        旅行の魅力と必要な情報がひと目で伝わるデザイン。</figcaption>
+    </figure>
+    <figure class="modal-figure">
+      <img src="img/IMG_0963.webp" alt="秋旅行のポスター 展開例">
+      <figcaption>02.　中吊り広告<br>
+        ツアーの行程や料金、秋の味覚など、旅行を検討するうえで必要な情報を整理。
+車内でじっくり読むことを想定し、旅の具体的な魅力が伝わる情報量とレイアウトを意識。
+
+      </figcaption>
+    </figure>
+
+    <!-- タイトルと説明文 -->
+    <h3 class="modal-title" id="modal-poster-title">
+     秋旅行の駅の構内広告
+    </h3>
+    <p class="modal-text">
+       旅行への興味を喚起し、Webサイトや駅の旅行センターからのツアー申し込みにつなげることを目的とした。
+    </p>
+  </div>
+</div>
+<div class="modal" id="modal-wine" role="dialog" aria-modal="true" aria-labelledby="modal-poster-title">
+  <div class="modal-content">
+    <button type="button" class="modal-close" aria-label="閉じる">×</button>
+
+    
+
+    <!-- 画像(キャプションつき) -->
+     <figure class="modal-figure">
+      <img src="img/wine_label.png" alt="ワインラベル 展開例">
+      <figcaption>01.ラベル<br>
+                ブランドの第一印象をつくる中心的なデザイン。  
+        白ブドウのイラストとパステルカラーで、
+        ワインの敷居の高さを和らげる表現を意識
+      </figcaption>
+    </figure>
+    
+    </figure>
+    <figure class="modal-figure">
+      <img src="img/wine_bag.png" alt="ワイン 展開例  ショッパー">
+      <figcaption>02.ショッパー<br>
+        クラフト紙の質感を活かし、装飾を抑えたシンプルなデザイン。
+ラベルと共通のグラデーションをアクセントに、
+ブランドの統一感と可愛らしさを表現。
+      </figcaption>
+    </figure>
+      <figure class="modal-figure">
+      <img src="img/wine_box.png" alt="ワイン 展開例  化粧箱">
+      <figcaption>03.化粧箱<br>
+        自分へのご褒美として、開封する瞬間から特別感を味わえる化粧箱を制作。
+パステルカラーのグラデーションで、日常を少し忘れられるような幻想的な体験を演出。
+      </figcaption>
+    </figure>
+<figure class="modal-figure">
+      <img src="img/wine_pos.webp" alt="ワインのポスター 全体">
+      <figcaption>04.ポスター<br>
+        Dreamy Blancの世界観を印象的に伝える販促ポスターを制作。  
+幻想的な配色とビジュアルで、ひと目で興味を引く表現を意識。
+      </figcaption>
+    <!-- タイトルと説明文 -->
+    <h3 class="modal-title" id="modal-poster-title">ワインのブランディング</h3>
+    <p class="modal-text">
+      ワインに馴染みのない若年層の興味を引き、購入へのハードルを下げ、 
+      新規顧客の獲得と購入促進を目的としたブランディング。
+    </p>
+  </div>
+</div>
+
+</body>
+
+</html>

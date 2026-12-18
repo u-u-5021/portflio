@@ -1,0 +1,219 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<title>PORTFOLIO|ポートフォリオ</title>
+<link href="../css/reset.css" rel="stylesheet">
+<link href="../css/style.css" rel="stylesheet">
+<!-- フォンと -->
+ 
+<!-- Adobe Fonts -->
+<script>
+  (function(d) {
+    var config = {
+      kitId: 'lce1ehi',
+      scriptTimeout: 3000,
+      async: true
+    },
+    h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+  })(document);
+</script>
+ 
+
+<!--jQuery本体-->
+<script src="../js/jquery-1.11.2.min.js"></script>
+
+
+<!--ready関数-->
+<script>
+$(function(){
+
+  /* ===== スキルバー ===== */
+  var started = false;
+
+  function skillSet() {
+    $('.bar-info').each(function() {
+      var total = $(this).data("total");
+      $(this).css("width", total + "%");
+    });
+
+    $('.percent').each(function() {
+      var $this = $(this);
+      $({ Counter: 10 }).animate({
+        Counter: $this.text()
+      }, {
+        duration: 3000,
+        easing: 'swing',
+        step: function() {
+          $this.text(Math.ceil(this.Counter) + "%");
+        }
+      });
+    });
+  }
+
+  function checkScroll() {
+    if (started) return;
+    if (!$('.skills').length) return;   // .skills がないページでは、何もしない
+    var sectionTop = $('.skills').offset().top;
+    var scrollBottom = $(window).scrollTop() + $(window).height();
+    if (scrollBottom > sectionTop + 100) {
+      started = true;
+      skillSet();
+    }
+  }
+
+  $(window).on('scroll', checkScroll);
+  checkScroll();
+
+  /* ===== マーカー & フェードイン ===== */
+  var targets = document.querySelectorAll('.marker, .fadeIn_up');
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('on', 'is-show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -15% 0px' });
+
+  targets.forEach(function (el) { observer.observe(el); });
+
+  /* ===== モーダル ===== */
+  var $lastTrigger = null;
+
+  $('.modal-open').on('click', function () {
+    var id = $(this).data('modal');
+    $lastTrigger = $(this);
+    $('#' + id).addClass('is-open');
+    $('body').addClass('is-modal-open');
+    $('#' + id).find('.modal-close').focus();
+  });
+
+  function closeModal() {
+    $('.modal').removeClass('is-open');
+    $('body').removeClass('is-modal-open');
+    if ($lastTrigger) { $lastTrigger.focus(); }
+  }
+
+  $('.modal-close').on('click', closeModal);
+
+  $('.modal').on('click', function (e) {
+    if (e.target === this) { closeModal(); }
+  });
+
+  $(document).on('keydown', function (e) {
+    if (e.key === 'Escape' || e.keyCode === 27) { closeModal(); }
+  });
+});
+
+</script>
+
+
+</head>
+
+<body>
+
+<header class="normal-head">
+  <h2><a href="../index.html">PORTFOLIO</a></h2>
+  <nav>
+    <ul class="normal-head-ul">
+      <li><a href="../index.html#about">ABOUT</a></li>
+      <li><a href="../index.html#works">WORKS</li></a>
+      <li><a href="../index.html#contact">CONTACT</li></a>
+    </ul>
+  </nav>
+  <svg class="nami6"  viewBox="0 0 1319 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M25.0014 49C67.3014 17 109.601 17 151.901 49C194.201 81 236.501 81 278.801 49C321.101 17 363.401 17 405.701 49C448.001 81 490.301 81 532.601 49C574.901 17 617.201 17 659.501 49C701.801 81 744.101 81 786.401 49C828.701 17 871.001 17 913.301 49C955.601 81 997.901 81 1040.2 49C1082.5 17 1124.8 17 1167.1 49C1209.4 81 1251.7 81 1294 49" stroke-width="50" stroke-linecap="round" stroke="#4C75F2"/>
+      </svg>
+</header>
+
+
+<main>
+  <section class="ring">
+      <a href="https://u-u-5021.github.io/the_eerie_space/" target="_blank" rel="noopener noreferrer" class="ringsite">
+        <img src="../img/Rectangle 45.png"  alt="webサイトのサムネイル指輪サイト">
+      </a>
+    
+    <div class="moku">
+      <div class="CONVERSION2 marker">PROJECT OVERVIEW</div>
+      <h3>海外のインターネットホラー文化を紹介するWebメディアにARG（代替現実ゲーム）の要素を組み合わせた企画。</h3>
+    </div>
+    <div class="seisakus">
+      
+        <div class="seisaku">企画　10h</div>
+        <div  class="seisaku">デザイン　35h</div>
+        <div  class="seisaku">コーディング　45h</div>
+        <div  class="seisaku">全20ページ</div>
+    
+    </div>
+    <div class="scroll">
+      <span>Scroll</span>
+    </div>
+  </section>
+  <section class="process3">
+     <h1 class="marker">Planning</h1>
+      <div  class="pro-content">
+       <div  class="process-title marker"><h2>CONCEPT</h2></div>
+
+      <div class="marker copy3"><h3>「閲覧するメディアから、探索するメディアへ。」</h3></div>
+      <p>一見すると通常のホラー情報サイト。しかし記事や画像、検索機能には物語につながる手がかりが隠されている。</p>
+     </div>
+    <div class="pro-content">
+        <div class="process-title marker"><h2>Site Structure</h2></div>
+        <h3>4つのカテゴリーで構成</h3>
+        <ul>
+          <li>CREEPYPASTA：海外発祥のネット怪談</li>
+          <li>LIMINAL SPACE：不気味な空間や風景</li>
+          <li>ANALOG HORROR：映像や放送を題材にしたホラー</li>
+          <li>INTERNET MYSTERY：インターネット上の謎や未解明の出来事</li>
+        </ul>
+        <p>通常の記事閲覧とARGの探索を並行して楽しめる構成とした。</p>
+    </div>
+    <div class="pro-content">
+          <div  class="process-title marker"><h2>ARG Experience</h2></div>
+          <h3>サイト内に隠された情報を発見し、プレイヤー自身が調査を進める仕組みを設計</h3>
+            <ol>
+              <li>通常記事の閲覧</li>
+              <li>記事や画像の違和感を発見</li>
+              <li>隠されたキーワードの特定</li>
+              <li>検索機能から隠しページへアクセス</li>
+              <li>情報を収集しながら物語を解明</li>
+            </ol>
+            <p>通常のサイト閲覧だけでは気づきにくい仕掛けを各所に配置し、探索することで物語が進行する構成とした。</p>
+    </div>
+    <div  class="pro-content">
+      <div  class="process-title marker"><h2>Function</h2></div>
+      <ul>
+          <li>サイト内検索：キーワードに一致する記事や隠しページを表示</li>
+          <li>404ページ：検索結果が存在しない場合の専用ページ</li>    
+          <li>グリッチエフェクト：文字や画像にデジタルノイズを発生</li>  
+          <li>スクロールエフェクト：スクロール量に応じて背景画像を切り替え</li>
+          <li>文字化け演出：特定箇所に異常な文字列を表示</li>
+          <li>レスポンシブ対応：PC・スマートフォンに応じてレイアウトを調整</li>
+      </ul>
+    </div>
+    
+      <svg class="nami7"  viewBox="0 0 1319 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M25.0014 49C67.3014 17 109.601 17 151.901 49C194.201 81 236.501 81 278.801 49C321.101 17 363.401 17 405.701 49C448.001 81 490.301 81 532.601 49C574.901 17 617.201 17 659.501 49C701.801 81 744.101 81 786.401 49C828.701 17 871.001 17 913.301 49C955.601 81 997.901 81 1040.2 49C1082.5 17 1124.8 17 1167.1 49C1209.4 81 1251.7 81 1294 49" stroke-width="50" stroke-linecap="round" stroke="#4C75F2"/>
+      </svg>
+  </section>
+ 
+</main>
+ 
+
+<footer>
+  <h2>PORTFOLIO</h2>
+  <h2>THANK YOU FOR VISITING.</h2>
+  <p>Thank you for taking the time to view my portfolio.</p>
+<nav>
+  <a href="#about">ABOUT</a>
+  <a href="#works">WORKS</a>
+  <a href="#contact">CONTACT</a>
+</nav>
+<p>© 2026 Miu Asaumi</p>
+</footer>
+</body>
+
+</html>

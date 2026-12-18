@@ -1,0 +1,202 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<title>PORTFOLIO|ポートフォリオ</title>
+<link href="../css/reset.css" rel="stylesheet">
+<link href="../css/style.css" rel="stylesheet">
+<!-- フォンと -->
+ 
+<!-- Adobe Fonts -->
+<script>
+  (function(d) {
+    var config = {
+      kitId: 'lce1ehi',
+      scriptTimeout: 3000,
+      async: true
+    },
+    h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+  })(document);
+</script>
+ 
+
+<!--jQuery本体-->
+<script src="../js/jquery-1.11.2.min.js"></script>
+
+
+<!--ready関数-->
+<script>
+$(function(){
+
+  /* ===== スキルバー ===== */
+  var started = false;
+
+  function skillSet() {
+    $('.bar-info').each(function() {
+      var total = $(this).data("total");
+      $(this).css("width", total + "%");
+    });
+
+    $('.percent').each(function() {
+      var $this = $(this);
+      $({ Counter: 10 }).animate({
+        Counter: $this.text()
+      }, {
+        duration: 3000,
+        easing: 'swing',
+        step: function() {
+          $this.text(Math.ceil(this.Counter) + "%");
+        }
+      });
+    });
+  }
+
+  function checkScroll() {
+    if (started) return;
+    if (!$('.skills').length) return;   // .skills がないページでは、何もしない
+    var sectionTop = $('.skills').offset().top;
+    var scrollBottom = $(window).scrollTop() + $(window).height();
+    if (scrollBottom > sectionTop + 100) {
+      started = true;
+      skillSet();
+    }
+  }
+
+  $(window).on('scroll', checkScroll);
+  checkScroll();
+
+  /* ===== マーカー & フェードイン ===== */
+  var targets = document.querySelectorAll('.marker, .fadeIn_up');
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('on', 'is-show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -15% 0px' });
+
+  targets.forEach(function (el) { observer.observe(el); });
+
+  /* ===== モーダル ===== */
+  var $lastTrigger = null;
+
+  $('.modal-open').on('click', function () {
+    var id = $(this).data('modal');
+    $lastTrigger = $(this);
+    $('#' + id).addClass('is-open');
+    $('body').addClass('is-modal-open');
+    $('#' + id).find('.modal-close').focus();
+  });
+
+  function closeModal() {
+    $('.modal').removeClass('is-open');
+    $('body').removeClass('is-modal-open');
+    if ($lastTrigger) { $lastTrigger.focus(); }
+  }
+
+  $('.modal-close').on('click', closeModal);
+
+  $('.modal').on('click', function (e) {
+    if (e.target === this) { closeModal(); }
+  });
+
+  $(document).on('keydown', function (e) {
+    if (e.key === 'Escape' || e.keyCode === 27) { closeModal(); }
+  });
+});
+
+</script>
+
+
+</head>
+
+<body>
+
+<header class="normal-head">
+  <h2><a href="../index.html">PORTFOLIO</a></h2>
+  <nav>
+    <ul class="normal-head-ul">
+      <li><a href="../index.html#about">ABOUT</a></li>
+      <li><a href="../index.html#works">WORKS</li></a>
+      <li><a href="../index.html#contact">CONTACT</li></a>
+    </ul>
+  </nav>
+  <svg class="nami6"  viewBox="0 0 1319 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M25.0014 49C67.3014 17 109.601 17 151.901 49C194.201 81 236.501 81 278.801 49C321.101 17 363.401 17 405.701 49C448.001 81 490.301 81 532.601 49C574.901 17 617.201 17 659.501 49C701.801 81 744.101 81 786.401 49C828.701 17 871.001 17 913.301 49C955.601 81 997.901 81 1040.2 49C1082.5 17 1124.8 17 1167.1 49C1209.4 81 1251.7 81 1294 49" stroke-width="50" stroke-linecap="round" stroke="#4C75F2"/>
+      </svg>
+</header>
+
+
+<main>
+  <section class="ring">
+      <a href="https://u-u-5021.github.io/pallas-ring.github.io/" target="_blank" rel="noopener noreferrer" class="ringsite">
+        <img src="../img/Rectangle 44.png"  alt="webサイトのサムネイル指輪サイト">
+      </a>
+    
+    <div class="moku">
+      <div class="CONVERSION marker">CONVERSION</div>
+      <h3>パラジウムを素材としたリングを取り扱うジュエリーブランドのWebサイト。ブランド紹介から商品情報までを掲載し、ブランドの認知と商品への興味を促すことを目的に企画。</h3>
+    </div>
+    <div class="seisakus">
+      
+        <div class="seisaku">企画　15h</div>
+        <div  class="seisaku">デザイン　40h</div>
+        <div  class="seisaku">コーディング　20h</div>
+        <div  class="seisaku">全8ページ</div>
+    
+    </div>
+    <div class="scroll">
+      <span>Scroll</span>
+    </div>
+  </section>
+  <section class="process">
+     <h1 class="marker">PROCESS</h1>
+    <div class="pro-content">
+        <div class="process-title marker"><h2>ASSIGNMENT</h2></div>
+        <ul>
+          <li>ジュエリー素材として広く知られている金やプラチナに対し、パラジウムは認知度が低い。</li>
+          <li>新規ブランドには認知度や販売実績の蓄積がなく、既存ブランドと比較した際に選ばれにくい。</li>      
+        </ul>
+    </div>
+    <div class="pro-content">
+          <div  class="process-title marker"><h2>TARGET</h2></div>
+          <h3>ターゲット：30代女性</h3>
+            <p>ブランドの知名度や流行だけにとらわれず、自分の感性で商品を選ぶ層。特別な日だけでなく日常的に身につけられるジュエリーを求める人を想定。</p>
+    </div>
+    <div  class="pro-content">
+      <div  class="process-title marker"><h2>RESEARCH</h2></div>
+      <div class="process-title2"><h3>素材の分析</h3></div>
+      <p>金・プラチナと比較し、パラジウムの軽さと硬さに着目。身につける際の負担が少なく、日常使いに適した素材としての価値を見出した。</p>
+     <div class="process-title2"><h3>ニーズの分析</h3></div>
+     <p>美しさだけでなく、日常での使いやすさや自分の感性に合うデザイン、身につける意味を重視するニーズがあると考えた。</p>
+    </div>
+     <div  class="pro-content">
+       <div  class="process-title marker"><h2>CONCEPT</h2></div>
+      <div class="marker copy"><h3>「私を守る盾となり、明日へ進む相棒となる。」</h3></div>
+      <p>パラジウムの特性とターゲットの価値観を掛け合わせ、単なる装飾品ではなく、日々の自分を支えるジュエリーという方向性を設定。</p>
+     </div>
+      <svg class="nami7"  viewBox="0 0 1319 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M25.0014 49C67.3014 17 109.601 17 151.901 49C194.201 81 236.501 81 278.801 49C321.101 17 363.401 17 405.701 49C448.001 81 490.301 81 532.601 49C574.901 17 617.201 17 659.501 49C701.801 81 744.101 81 786.401 49C828.701 17 871.001 17 913.301 49C955.601 81 997.901 81 1040.2 49C1082.5 17 1124.8 17 1167.1 49C1209.4 81 1251.7 81 1294 49" stroke-width="50" stroke-linecap="round" stroke="#4C75F2"/>
+      </svg>
+  </section>
+ 
+</main>
+ 
+
+<footer>
+  <h2>PORTFOLIO</h2>
+  <h2>THANK YOU FOR VISITING.</h2>
+  <p>Thank you for taking the time to view my portfolio.</p>
+<nav>
+  <a href="#about">ABOUT</a>
+  <a href="#works">WORKS</a>
+  <a href="#contact">CONTACT</a>
+</nav>
+<p>© 2026 Miu Asaumi</p>
+</footer>
+</body>
+
+</html>
